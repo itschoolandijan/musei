@@ -1,0 +1,1434 @@
+<!DOCTYPE html>
+<html lang="uz" class="dark scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MUSEUM WORLD — Dunyoning Mashhur Muzeylari Ensiklopediyasi</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            serif: ['Cormorant Garamond', 'serif'],
+            display: ['Cinzel', 'serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            gallery: {
+              950: '#0a090c',
+              900: '#131117',
+              800: '#1c1922',
+              700: '#282330',
+              alabaster: '#f9f7f2',
+              marble: '#f1ede4',
+            },
+            gold: {
+              300: '#f3d98b',
+              400: '#e2be53',
+              500: '#d4af37',
+              600: '#b38e22',
+              700: '#8b5a2b',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0a090c;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: linear-gradient(180deg, #d4af37, #8b5a2b);
+      border-radius: 9999px;
+    }
+    .gold-glow {
+      box-shadow: 0 0 40px -10px rgba(212, 175, 55, 0.35);
+    }
+    .glass-header {
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+    }
+    .museum-frame {
+      box-shadow: inset 0 0 0 1px rgba(212, 175, 55, 0.25);
+    }
+  </style>
+</head>
+<body class="bg-gallery-alabaster text-stone-900 dark:bg-gallery-950 dark:text-stone-100 transition-colors duration-300 antialiased selection:bg-gold-500 selection:text-stone-950">
+
+  <!-- STICKY GLASSMORPHIC HEADER -->
+  <header class="sticky top-0 z-50 border-b border-stone-200/80 dark:border-stone-800/80 bg-gallery-alabaster/90 dark:bg-gallery-950/90 glass-header transition-colors duration-300">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 sm:h-20 gap-2">
+        
+        <!-- Brand Logo -->
+        <a href="#hero" class="flex items-center gap-3 group shrink-0">
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-gold-500 via-amber-600 to-gold-700 flex items-center justify-center text-stone-950 shadow-lg shadow-gold-500/25 group-hover:scale-105 transition-transform">
+            <!-- Classical Museum Columns SVG -->
+            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M3 9L12 3L21 9H3Z" fill="currentColor" fill-opacity="0.25" stroke-linejoin="round"/>
+              <path d="M5 10V18M9.5 10V18M14.5 10V18M19 10V18" stroke-linecap="round"/>
+              <path d="M2 20H22" stroke-linecap="round" stroke-width="2.4"/>
+            </svg>
+          </div>
+          <div>
+            <span class="font-display font-black text-base sm:text-xl tracking-wider bg-gradient-to-r from-gold-700 to-amber-600 dark:from-gold-300 dark:to-gold-500 bg-clip-text text-transparent">MUSEUM WORLD</span>
+            <p class="text-[10px] font-mono uppercase tracking-widest text-stone-500 dark:text-stone-400 hidden sm:block" data-i18n="nav_subtitle">San'at, Tarix & Meros</p>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation -->
+        <nav class="hidden lg:flex items-center gap-6 text-sm font-semibold">
+          <a href="#museums" class="hover:text-gold-700 dark:hover:text-gold-400 transition-colors" data-i18n="nav_museums">Muzeylar</a>
+          <a href="#masterpieces" class="hover:text-gold-700 dark:hover:text-gold-400 transition-colors" data-i18n="nav_masterpieces">Durdona asarlar</a>
+          <a href="#eras" class="hover:text-gold-700 dark:hover:text-gold-400 transition-colors" data-i18n="nav_eras">Me'moriy davrlar</a>
+          <a href="#quiz" class="hover:text-gold-700 dark:hover:text-gold-400 transition-colors" data-i18n="nav_quiz">Viktorina</a>
+        </nav>
+
+        <!-- Controls: 3 Languages (O'ZB | РУС | ENG) + Kun / Tun Toggle -->
+        <div class="flex items-center gap-2 sm:gap-3">
+          <div class="inline-flex rounded-xl bg-stone-200/80 dark:bg-gallery-800 p-1 border border-stone-300 dark:border-stone-700/80" role="group" aria-label="Language switcher">
+            <button onclick="setLanguage('uz')" id="lang-uz" class="lang-btn px-2.5 py-1.5 rounded-lg text-xs font-bold transition-all">O'ZB</button>
+            <button onclick="setLanguage('ru')" id="lang-ru" class="lang-btn px-2.5 py-1.5 rounded-lg text-xs font-bold transition-all">РУС</button>
+            <button onclick="setLanguage('en')" id="lang-en" class="lang-btn px-2.5 py-1.5 rounded-lg text-xs font-bold transition-all">ENG</button>
+          </div>
+
+          <button onclick="toggleTheme()" id="theme-toggle" class="p-2.5 rounded-xl bg-stone-200/80 hover:bg-stone-300/80 dark:bg-gallery-800 dark:hover:bg-gallery-700 border border-stone-300 dark:border-stone-700/80 text-stone-800 dark:text-gold-400 transition-all flex items-center gap-1.5" title="Kun / Tun rejimi">
+            <!-- Sun Icon -->
+            <svg id="icon-sun" class="w-5 h-5 hidden dark:block" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="4"/>
+              <path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+            </svg>
+            <!-- Moon Icon -->
+            <svg id="icon-moon" class="w-5 h-5 block dark:hidden text-gold-700" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+            </svg>
+            <span class="text-xs font-semibold hidden md:inline" id="theme-label">Tun</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO SECTION -->
+  <section id="hero" class="relative min-h-[86vh] flex items-center overflow-hidden bg-gallery-950">
+    <!-- Real High-Resolution Louvre Pyramid Twilight Background -->
+    <div class="absolute inset-0 z-0">
+      <img 
+        src="https://images.unsplash.com/photo-1543349689-9a4d426bee8e?auto=format&fit=crop&w=2000&q=85" 
+        alt="Louvre Museum Glass Pyramid in Paris" 
+        class="w-full h-full object-cover object-center opacity-60 scale-105"
+        onerror="this.style.display='none'"
+      />
+      <canvas id="dust-canvas" class="absolute inset-0 w-full h-full pointer-events-none"></canvas>
+      <div class="absolute inset-0 bg-gradient-to-r from-gallery-950/95 via-gallery-950/75 to-gallery-950/40"></div>
+      <div class="absolute inset-0 bg-gradient-to-t from-gallery-alabaster dark:from-gallery-950 via-transparent to-transparent"></div>
+    </div>
+
+    <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 w-full">
+      <div class="max-w-3xl">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-gold-500/20 border border-gold-400/40 text-gold-300 text-xs sm:text-sm font-semibold mb-6 backdrop-blur-md">
+          <span class="w-2 h-2 rounded-full bg-gold-400 animate-ping"></span>
+          <span data-i18n="hero_badge">Insoniyat sivilizatsiyasi, San'at va Tarix xazinalari</span>
+        </div>
+
+        <h1 class="font-display text-4xl sm:text-6xl lg:text-7xl font-black text-white tracking-tight leading-[1.1] mb-6">
+          MUSEUM <span class="bg-gradient-to-r from-gold-300 via-gold-500 to-amber-400 bg-clip-text text-transparent">WORLD</span>
+        </h1>
+
+        <p class="text-lg sm:text-xl text-stone-200 leading-relaxed mb-8 font-light" data-i18n="hero_desc">
+          Parijdagi Luvr va Sankt-Peterburgdagi Ermitajdan tortib, Toshkentdagi Temuriylar tarixi muzeyi, Qohira, Nyu-York va Tokio xazinalarigacha — jahonning eng buyuk muzeylari va durdona asarlari ensiklopediyasi.
+        </p>
+
+        <div class="flex flex-wrap items-center gap-4 mb-12">
+          <a href="#museums" class="px-6 py-3.5 rounded-2xl bg-gradient-to-r from-gold-500 to-amber-600 hover:from-gold-400 hover:to-amber-500 text-stone-950 font-extrabold shadow-xl shadow-gold-500/25 transition-all flex items-center gap-2">
+            <span data-i18n="hero_btn_museums">Muzeylarni kashf etish</span>
+            <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
+          </a>
+          <a href="#masterpieces" class="px-6 py-3.5 rounded-2xl bg-white/10 hover:bg-white/20 text-white border border-white/25 backdrop-blur-md font-semibold transition-all" data-i18n="hero_btn_art">
+            Durdona asarlar galereyasi
+          </a>
+        </div>
+
+        <!-- Global Museum Stats -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4">
+          <div class="p-4 rounded-2xl bg-gallery-900/80 border border-gold-500/20 backdrop-blur-md">
+            <div class="text-2xl sm:text-3xl font-black text-gold-400 font-mono">11+</div>
+            <div class="text-xs text-stone-300 mt-1" data-i18n="stat_museums">Jahonning buyuk muzeylari</div>
+          </div>
+          <div class="p-4 rounded-2xl bg-gallery-900/80 border border-gold-500/20 backdrop-blur-md">
+            <div class="text-2xl sm:text-3xl font-black text-amber-300 font-mono">15 Mln+</div>
+            <div class="text-xs text-stone-300 mt-1" data-i18n="stat_artifacts">Noyob eksponatlar</div>
+          </div>
+          <div class="p-4 rounded-2xl bg-gallery-900/80 border border-gold-500/20 backdrop-blur-md">
+            <div class="text-2xl sm:text-3xl font-black text-emerald-400 font-mono">45 Mln+</div>
+            <div class="text-xs text-stone-300 mt-1" data-i18n="stat_visitors">Yillik tashrifchilar</div>
+          </div>
+          <div class="p-4 rounded-2xl bg-gallery-900/80 border border-gold-500/20 backdrop-blur-md">
+            <div class="text-2xl sm:text-3xl font-black text-sky-400 font-mono">5,000+</div>
+            <div class="text-xs text-stone-300 mt-1" data-i18n="stat_years">Yillik sivilizatsiya tarixi</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAMOUS MUSEUMS CATALOG SECTION -->
+  <section id="museums" class="py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
+      <div>
+        <span class="text-xs font-mono uppercase tracking-widest text-gold-700 dark:text-gold-400 font-bold" data-i18n="sec_mus_tag">Jahon madaniy merosi</span>
+        <h2 class="font-display text-3xl sm:text-4xl font-extrabold mt-1" data-i18n="sec_mus_title">Dunyoning Mashhur Muzeylari</h2>
+        <p class="text-stone-600 dark:text-stone-400 mt-2 max-w-2xl" data-i18n="sec_mus_desc">
+          Qit'alar bo'ylab joylashgan eng mashhur muzeylarning original suratlari, tashkil topgan yili, me'morchiligi va eng noyob eksponatlari bilan tanishing.
+        </p>
+      </div>
+
+      <!-- Search & Region Filters -->
+      <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+        <!-- Search Box -->
+        <div class="relative">
+          <input 
+            type="text" 
+            id="museum-search" 
+            oninput="handleSearch(this.value)" 
+            placeholder="Muzey yoki shahar qidirish..." 
+            class="w-full sm:w-64 pl-10 pr-4 py-2 rounded-xl text-sm bg-white dark:bg-gallery-900 border border-stone-300 dark:border-stone-700 focus:outline-none focus:border-gold-500 transition-colors"
+          />
+          <svg class="w-4 h-4 text-stone-400 absolute left-3.5 top-1/2 -translate-y-1/2" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/>
+          </svg>
+        </div>
+
+        <!-- Region Pills -->
+        <div class="flex flex-wrap gap-1.5" id="region-filters">
+          <button onclick="filterMuseums('all')" data-filter="all" class="filter-btn px-3.5 py-2 rounded-xl text-xs font-bold transition-all bg-gold-500 text-stone-950 shadow-md" data-i18n="filter_all">Barchasi</button>
+          <button onclick="filterMuseums('europe')" data-filter="europe" class="filter-btn px-3.5 py-2 rounded-xl text-xs font-bold transition-all bg-stone-200 dark:bg-gallery-800 text-stone-700 dark:text-stone-300" data-i18n="filter_europe">Yevropa</button>
+          <button onclick="filterMuseums('asia')" data-filter="asia" class="filter-btn px-3.5 py-2 rounded-xl text-xs font-bold transition-all bg-stone-200 dark:bg-gallery-800 text-stone-700 dark:text-stone-300" data-i18n="filter_asia">Osiyo</button>
+          <button onclick="filterMuseums('americas')" data-filter="americas" class="filter-btn px-3.5 py-2 rounded-xl text-xs font-bold transition-all bg-stone-200 dark:bg-gallery-800 text-stone-700 dark:text-stone-300" data-i18n="filter_americas">Amerika</button>
+          <button onclick="filterMuseums('africa')" data-filter="africa" class="filter-btn px-3.5 py-2 rounded-xl text-xs font-bold transition-all bg-stone-200 dark:bg-gallery-800 text-stone-700 dark:text-stone-300" data-i18n="filter_africa">Afrika</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Museums Grid -->
+    <div id="museums-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
+      <!-- Populated dynamically via JS -->
+    </div>
+  </section>
+
+  <!-- ICONIC MASTERPIECES & ARTIFACTS GALLERY -->
+  <section id="masterpieces" class="py-20 bg-gallery-marble/80 dark:bg-gallery-900/70 border-y border-stone-200 dark:border-stone-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-3xl mx-auto mb-14">
+        <span class="text-xs font-mono uppercase tracking-widest text-gold-700 dark:text-gold-400 font-bold" data-i18n="sec_art_tag">O'lmas san'at asarlari</span>
+        <h2 class="font-display text-3xl sm:text-4xl font-extrabold mt-1" data-i18n="sec_art_title">Jahon Durdonalari va Artefaktlar</h2>
+        <p class="text-stone-600 dark:text-stone-400 mt-2" data-i18n="sec_art_desc">
+          Insoniyat tarixida o'chmas iz qoldirgan mashhur kartinalar, haykallar va qadimiy yodgorliklar. Har bir asarni bosib uning yaratilish tarixini o'qing.
+        </p>
+      </div>
+
+      <div id="masterpieces-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
+        <!-- Populated dynamically via JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ARCHITECTURAL & MUSEUM ERAS EXPLORER -->
+  <section id="eras" class="py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center max-w-3xl mx-auto mb-12">
+      <span class="text-xs font-mono uppercase tracking-widest text-gold-700 dark:text-gold-400 font-bold" data-i18n="sec_era_tag">Muzeyshunoslik tarixi</span>
+      <h2 class="font-display text-3xl sm:text-4xl font-extrabold mt-1" data-i18n="sec_era_title">Muzey Me'morchiligi Davrlari</h2>
+      <p class="text-stone-600 dark:text-stone-400 mt-2" data-i18n="sec_era_desc">
+        Qadimgi antik kolleksiyalardan tortib, qirollik saroylari va XXI asrning futuristik shisha-titan mo'jizalarigacha bo'lgan evolyutsiya.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+      <div class="lg:col-span-5 flex flex-col gap-3" id="era-tabs">
+        <!-- Rendered dynamically -->
+      </div>
+      <div class="lg:col-span-7 bg-white dark:bg-gallery-900 rounded-3xl p-6 sm:p-8 border border-gold-500/30 shadow-xl gold-glow flex flex-col justify-between" id="era-panel">
+        <!-- Rendered dynamically -->
+      </div>
+    </div>
+  </section>
+
+  <!-- INTERACTIVE MUSEUM & ART QUIZ -->
+  <section id="quiz" class="py-20 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center mb-10">
+      <span class="text-xs font-mono uppercase tracking-widest text-gold-700 dark:text-gold-400 font-bold" data-i18n="quiz_tag">Bilimingizni sinang</span>
+      <h2 class="font-display text-3xl sm:text-4xl font-extrabold mt-1" data-i18n="quiz_title">San'at va Muzeylar Viktorinasi</h2>
+      <p class="text-stone-600 dark:text-stone-400 mt-2" data-i18n="quiz_desc">Dunyoning mashhur muzeylari va durdona asarlari haqida nechog'lik ko'p bilasiz? 6 ta savolga javob bering!</p>
+    </div>
+
+    <div class="bg-white dark:bg-gallery-900 rounded-3xl p-6 sm:p-10 border border-stone-200 dark:border-stone-800 shadow-2xl" id="quiz-container">
+      <!-- Quiz rendered dynamically -->
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="border-t border-stone-200 dark:border-stone-800 bg-white dark:bg-gallery-950 py-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-6">
+      <div class="flex items-center gap-3">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-gold-500 to-gold-700 flex items-center justify-center text-stone-950 font-display font-black">M</div>
+        <div>
+          <span class="font-display font-black text-base tracking-wider">MUSEUM WORLD</span>
+          <p class="text-xs text-stone-500 dark:text-stone-400" data-i18n="footer_desc">Dunyoning mashhur muzeylari va san'at xazinalari portali.</p>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap justify-center gap-6 text-sm text-stone-600 dark:text-stone-400">
+        <a href="#museums" class="hover:text-gold-500" data-i18n="nav_museums">Muzeylar</a>
+        <a href="#masterpieces" class="hover:text-gold-500" data-i18n="nav_masterpieces">Durdona asarlar</a>
+        <a href="#eras" class="hover:text-gold-500" data-i18n="nav_eras">Me'moriy davrlar</a>
+        <a href="#quiz" class="hover:text-gold-500" data-i18n="nav_quiz">Viktorina</a>
+      </div>
+
+      <div class="text-xs text-stone-500 font-mono">
+        © 2026 MUSEUM WORLD • O'ZB / РУС / ENG
+      </div>
+    </div>
+  </footer>
+
+  <!-- UNIVERSAL DETAIL MODAL (FOR BOTH MUSEUMS & MASTERPIECES) -->
+  <div id="detail-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-gallery-950/85 backdrop-blur-md" onclick="closeModalOnBackdrop(event)">
+    <div class="bg-white dark:bg-gallery-900 border border-stone-200 dark:border-stone-700 rounded-3xl max-w-2xl w-full overflow-hidden shadow-2xl max-h-[90vh] flex flex-col">
+      <div class="relative h-64 sm:h-72 shrink-0 bg-gallery-950">
+        <img id="modal-img" src="" alt="" class="w-full h-full object-cover" />
+        <div class="absolute inset-0 bg-gradient-to-t from-gallery-950 via-gallery-950/35 to-transparent"></div>
+        <button onclick="closeModal()" class="absolute top-4 right-4 w-10 h-10 rounded-full bg-black/65 hover:bg-black text-white flex items-center justify-center transition-colors" aria-label="Close modal">
+          <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+        <div class="absolute bottom-4 left-6 right-6">
+          <span id="modal-badge" class="inline-block px-3 py-1 rounded-full text-xs font-bold bg-gold-500 text-stone-950 mb-2"></span>
+          <h3 id="modal-title" class="font-display text-2xl sm:text-3xl font-black text-white"></h3>
+          <p id="modal-subtitle" class="text-sm text-gold-300 font-medium mt-0.5"></p>
+        </div>
+      </div>
+      <div class="p-6 sm:p-8 overflow-y-auto space-y-5">
+        <div id="modal-metrics" class="grid grid-cols-3 gap-3"></div>
+        <p id="modal-desc" class="text-stone-700 dark:text-stone-300 leading-relaxed text-sm sm:text-base"></p>
+        <div class="p-4 rounded-2xl bg-amber-50 dark:bg-gallery-950 border border-gold-500/30">
+          <h4 class="font-bold text-sm text-gold-700 dark:text-gold-400 mb-1" id="modal-highlight-label">Asosiy durdonalar / Fakt:</h4>
+          <p id="modal-highlight" class="text-sm text-stone-600 dark:text-stone-300"></p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // ==========================================
+    // 1. MULTI-LANGUAGE DICTIONARY (O'ZB, РУС, ENG)
+    // ==========================================
+    const i18n = {
+      uz: {
+        nav_subtitle: "San'at, Tarix & Meros",
+        nav_museums: "Muzeylar",
+        nav_masterpieces: "Durdona asarlar",
+        nav_eras: "Me'moriy davrlar",
+        nav_quiz: "Viktorina",
+        theme_day: "Kun",
+        theme_night: "Tun",
+        hero_badge: "Insoniyat sivilizatsiyasi, San'at va Tarix xazinalari",
+        hero_desc: "Parijdagi Luvr va Sankt-Peterburgdagi Ermitajdan tortib, Toshkentdagi Temuriylar tarixi muzeyi, Qohira, Nyu-York va Tokio xazinalarigacha — jahonning eng buyuk muzeylari va durdona asarlari ensiklopediyasi.",
+        hero_btn_museums: "Muzeylarni kashf etish",
+        hero_btn_art: "Durdona asarlar galereyasi",
+        stat_museums: "Jahonning buyuk muzeylari",
+        stat_artifacts: "Noyob eksponatlar",
+        stat_visitors: "Yillik tashrifchilar",
+        stat_years: "Yillik sivilizatsiya tarixi",
+        sec_mus_tag: "Jahon madaniy merosi",
+        sec_mus_title: "Dunyoning Mashhur Muzeylari",
+        sec_mus_desc: "Qit'alar bo'ylab joylashgan eng mashhur muzeylarning original suratlari, tashkil topgan yili, me'morchiligi va eng noyob eksponatlari bilan tanishing.",
+        search_placeholder: "Muzey yoki shahar qidirish...",
+        filter_all: "Barchasi",
+        filter_europe: "Yevropa",
+        filter_asia: "Osiyo",
+        filter_americas: "Amerika",
+        filter_africa: "Afrika",
+        btn_details: "Muzeyga sayohat",
+        btn_art_details: "Asar tarixi",
+        label_founded: "Tashkil topgan",
+        label_visitors: "Yillik tashrif",
+        label_collection: "Eksponatlar",
+        label_artist: "Muallif / Davr",
+        label_year: "Yaratilgan yili",
+        label_location: "Saqlanadigan joyi",
+        sec_art_tag: "O'lmas san'at asarlari",
+        sec_art_title: "Jahon Durdonalari va Artefaktlar",
+        sec_art_desc: "Insoniyat tarixida o'chmas iz qoldirgan mashhur kartinalar, haykallar va qadimiy yodgorliklar. Har bir asarni bosib uning yaratilish tarixini o'qing.",
+        sec_era_tag: "Muzeyshunoslik tarixi",
+        sec_era_title: "Muzey Me'morchiligi Davrlari",
+        sec_era_desc: "Qadimgi antik kolleksiyalardan tortib, qirollik saroylari va XXI asrning futuristik shisha-titan mo'jizalarigacha bo'lgan evolyutsiya.",
+        quiz_tag: "Bilimingizni sinang",
+        quiz_title: "San'at va Muzeylar Viktorinasi",
+        quiz_desc: "Dunyoning mashhur muzeylari va durdona asarlari haqida nechog'lik ko'p bilasiz? 6 ta savolga javob bering!",
+        quiz_q_prefix: "Savol",
+        quiz_score: "Natijangiz:",
+        quiz_restart: "Qaytadan boshlash",
+        footer_desc: "Dunyoning mashhur muzeylari va san'at xazinalari portali.",
+        modal_museum_highlight: "Mashhur durdonalar va me'morchilik:",
+        modal_art_highlight: "Tarixiy ahamiyati va qiziqarli fakt:",
+        no_results: "So'rovingiz bo'yicha muzey topilmadi."
+      },
+      ru: {
+        nav_subtitle: "Искусство, История и Наследие",
+        nav_museums: "Музеи",
+        nav_masterpieces: "Шедевры",
+        nav_eras: "Эпохи архитектуры",
+        nav_quiz: "Викторина",
+        theme_day: "День",
+        theme_night: "Ночь",
+        hero_badge: "Сокровищница мировой цивилизации, искусства и истории",
+        hero_desc: "От парижского Лувра и Эрмитажа до Музея истории Темуридов в Ташкенте, сокровищ Каира, Нью-Йорка и Токио — полная энциклопедия величайших музеев и шедевров планеты.",
+        hero_btn_museums: "Исследовать музеи",
+        hero_btn_art: "Галерея шедевров",
+        stat_museums: "Величайших музеев мира",
+        stat_artifacts: "Уникальных экспонатов",
+        stat_visitors: "Посетителей в год",
+        stat_years: "Лет истории цивилизации",
+        sec_mus_tag: "Всемирное культурное наследие",
+        sec_mus_title: "Знаменитые Музеи Мира",
+        sec_mus_desc: "Познакомьтесь с оригинальными фотографиями, датой основания, архитектурой и главными сокровищами легендарных музеев на всех континентах.",
+        search_placeholder: "Поиск музея или города...",
+        filter_all: "Все",
+        filter_europe: "Европа",
+        filter_asia: "Азия",
+        filter_americas: "Америка",
+        filter_africa: "Африка",
+        btn_details: "Подробнее о музее",
+        btn_art_details: "История шедевра",
+        label_founded: "Основан",
+        label_visitors: "Посещаемость",
+        label_collection: "Коллекция",
+        label_artist: "Автор / Эпоха",
+        label_year: "Год создания",
+        label_location: "Место хранения",
+        sec_art_tag: "Бессмертные творения",
+        sec_art_title: "Мировые Шедевры и Артефакты",
+        sec_art_desc: "Знаменитые картины, скульптуры и древние реликвии, оставившие неизгладимый след в истории человечества. Нажмите на любой шедевр, чтобы узнать его историю.",
+        sec_era_tag: "История музейного дела",
+        sec_era_title: "Архитектурные Эпохи Музеев",
+        sec_era_desc: "Эволюция от античных собраний и королевских дворцов до футуристических шедевров из стекла и титана XXI века.",
+        quiz_tag: "Проверьте свои знания",
+        quiz_title: "Викторина об Искусстве и Музеях",
+        quiz_desc: "Насколько хорошо вы знаете знаменитые музеи мира и великие шедевры? Ответьте на 6 вопросов!",
+        quiz_q_prefix: "Вопрос",
+        quiz_score: "Ваш результат:",
+        quiz_restart: "Пройти заново",
+        footer_desc: "Образовательный портал о величайших музеях и сокровищах мира.",
+        modal_museum_highlight: "Главные шедевры и архитектура:",
+        modal_art_highlight: "Историческое значение и факт:",
+        no_results: "По вашему запросу музеи не найдены."
+      },
+      en: {
+        nav_subtitle: "Art, History & Heritage",
+        nav_museums: "Museums",
+        nav_masterpieces: "Masterpieces",
+        nav_eras: "Architectural Eras",
+        nav_quiz: "Quiz",
+        theme_day: "Day",
+        theme_night: "Night",
+        hero_badge: "Treasures of Human Civilization, Art & History",
+        hero_desc: "From the Louvre in Paris and the State Hermitage to the Timurid History Museum in Tashkent, Cairo, New York, and Tokyo — explore a complete encyclopedia of the world's greatest museums.",
+        hero_btn_museums: "Explore Museums",
+        hero_btn_art: "Masterpieces Gallery",
+        stat_museums: "Iconic World Museums",
+        stat_artifacts: "Priceless Artifacts",
+        stat_visitors: "Annual Visitors",
+        stat_years: "Years of Civilization",
+        sec_mus_tag: "World Cultural Heritage",
+        sec_mus_title: "World's Most Famous Museums",
+        sec_mus_desc: "Discover authentic photography, founding history, architectural styles, and signature collections of iconic museums across every continent.",
+        search_placeholder: "Search museum or city...",
+        filter_all: "All",
+        filter_europe: "Europe",
+        filter_asia: "Asia",
+        filter_americas: "Americas",
+        filter_africa: "Africa",
+        btn_details: "Explore Museum",
+        btn_art_details: "Story of Artwork",
+        label_founded: "Founded",
+        label_visitors: "Annual Visitors",
+        label_collection: "Collection",
+        label_artist: "Artist / Era",
+        label_year: "Created",
+        label_location: "Current Museum",
+        sec_art_tag: "Immortal Creations",
+        sec_art_title: "Iconic Masterpieces & Artifacts",
+        sec_art_desc: "Legendary paintings, sculptures, and ancient relics that shaped human culture. Click any masterpiece to uncover its history.",
+        sec_era_tag: "History of Museology",
+        sec_era_title: "Museum Architectural Eras",
+        sec_era_desc: "Trace the evolution from classical antiquity collections and royal palaces to 21st-century glass and titanium marvels.",
+        quiz_tag: "Test Your Knowledge",
+        quiz_title: "Museums & Art Master Quiz",
+        quiz_desc: "How well do you know the world's greatest museums and masterpieces? Answer 6 questions to find out!",
+        quiz_q_prefix: "Question",
+        quiz_score: "Your Score:",
+        quiz_restart: "Restart Quiz",
+        footer_desc: "Educational portal dedicated to the world's greatest museums and art treasures.",
+        modal_museum_highlight: "Signature Masterpieces & Architecture:",
+        modal_art_highlight: "Historical Significance & Fact:",
+        no_results: "No museums matched your search."
+      }
+    };
+
+    // ==========================================
+    // 2. WORLD'S FAMOUS MUSEUMS DATASET (11 MUSEUMS)
+    // ==========================================
+    const museumsData = [
+      {
+        id: "louvre",
+        region: "europe",
+        image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSgGG0EVONhq_WfYA0STQdj_3IGDfGGwlBXVXhcBuDI2w&s=10",
+        founded: "1793",
+        visitors: "8.9 Mln",
+        collectionSize: "500,000+",
+        name: { uz: "Luvr muzeyi", ru: "Музей Лувр", en: "Louvre Museum" },
+        city: { uz: "Parij, Fransiya", ru: "Париж, Франция", en: "Paris, France" },
+        style: { uz: "Renessans saroyi & Shisha piramida", ru: "Дворец Ренессанса и стеклянная пирамида", en: "Renaissance Palace & Glass Pyramid" },
+        desc: {
+          uz: "Dunyodagi eng katta va eng ko'p tashrif buyuriladigan san'at muzeyi. Sena daryosi bo'yidagi tarixiy qirollik saroyida joylashgan bo'lib, 1989-yilda me'mor I. M. Pey tomonidan qurilgan mashhur shisha piramida bilan bezatilgan.",
+          ru: "Крупнейший и самый посещаемый художественный музей мира. Расположен в старинном королевском дворце на берегу Сены, украшенном знаменитой стеклянной пирамидой архитектора Бэя Юймина (1989).",
+          en: "The world's largest and most visited art museum, housed in the historic Louvre Palace along the Seine and iconic for I. M. Pei's 1989 glass pyramid entrance."
+        },
+        highlights: {
+          uz: "Mona Liza (Leonardo da Vinchi), Miloslik Venera haykali, Samofraqiya Nikasi, Xammurapi qonunlari ustuni.",
+          ru: "«Мона Лиза» Леонардо да Винчи, Венера Милосская, Ника Самофракийская, Стела законов Хаммурапи.",
+          en: "Mona Lisa by Leonardo da Vinci, Venus de Milo, Winged Victory of Samothrace, Code of Hammurabi."
+        }
+      },
+      {
+        id: "hermitage",
+        region: "europe",
+        image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRB7JD7_1q7w06AomglCHRo0ekbZgKn0zFs2lgWfI5y3w&s=10",
+        founded: "1764",
+        visitors: "3.3 Mln",
+        collectionSize: "3,000,000+",
+        name: { uz: "Davlat Ermitaji", ru: "Государственный Эрмитаж", en: "State Hermitage Museum" },
+        city: { uz: "Sankt-Peterburg, Rossiya", ru: "Санкт-Петербург, Россия", en: "Saint Petersburg, Russia" },
+        style: { uz: "Yelizaveta barokkosi (Qishki saroy)", ru: "Елизаветинское барокко (Зимний дворец)", en: "Elizabethan Baroque (Winter Palace)" },
+        desc: {
+          uz: "1764-yilda Yekaterina II ning shaxsiy kolleksiyasi asosida tashkil etilgan dunyodagi eng yirik madaniy-tarixiy muzeylardan biri. Uning barcha zallarini aylanib chiqish uchun 20 kilometrdan ortiq yo'l bosish kerak.",
+          ru: "Один из крупнейших художественных и культурно-исторических музеев мира, основанный Екатериной II в 1764 году. Протяжённость маршрута по всем залам превышает 20 километров.",
+          en: "Founded in 1764 by Empress Catherine the Great, the Hermitage spans six historic buildings along the Neva River, including the opulent Winter Palace, housing over 3 million items."
+        },
+        highlights: {
+          uz: "Rembrandt asarlari, Leonardo da Vinchi 'Madonna Benua', Tovus soati (Peacock Clock), Skif oltinlari.",
+          ru: "Полотна Рембрандта, «Мадонна Бенуа» Леонардо да Винчи, часы «Павлин», золото скифов.",
+          en: "Rembrandt masterpieces, Leonardo's Benois Madonna, the mechanical Peacock Clock, Scythian gold."
+        }
+      },
+      {
+        id: "timurid",
+        region: "asia",
+        image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR00pyczHdFlozferkaHKWv4sKW6Y0V3_rXGVGzJXKzbw&s=10",
+        founded: "1996",
+        visitors: "1.2 Mln",
+        collectionSize: "5,000+",
+        name: { uz: "Temuriylar tarixi davlat muzeyi", ru: "Государственный музей истории Темуридов", en: "State Museum of the Timurids" },
+        city: { uz: "Toshkent, O'zbekiston", ru: "Ташкент, Узбекистан", en: "Tashkent, Uzbekistan" },
+        style: { uz: "Sharqona gumbazli klassik me'morchilik", ru: "Восточная купольная архитектура", en: "Oriental Domed Monumental Architecture" },
+        desc: {
+          uz: "Toshkent markazida qad rostlagan moviy gumbazli muhtasham me'moriy obida. Muzey Amir Temur va Temuriylar sulolasi davridagi ilm-fan, madaniyat, me'morchilik va davlatchilik tarixiga bag'ishlangan.",
+          ru: "Величественное здание с бирюзовым куполом в центре Ташкента, посвящённое эпохе Амира Темура и династии Темуридов — расцвету науки, архитектуры и культуры Центральной Азии.",
+          en: "An iconic turquoise-domed landmark in the heart of Tashkent dedicated to Amir Timur and the Timurid Renaissance, showcasing the golden age of Central Asian science, art, and statecraft."
+        },
+        highlights: {
+          uz: "Usmon Qur'oni nusxasi, Samarqand va Shahrisabz obidalari maketlari, Temuriylar davri tangalari va qo'lyozmalari.",
+          ru: "Список Корана Усмана, макеты памятников Самарканда и Шахрисабза, монеты и миниатюры эпохи Темуридов.",
+          en: "Copy of the Uthman Quran, architectural models of Samarkand & Shakhrisabz, Timurid coins and miniature manuscripts."
+        }
+      },
+      {
+        id: "british",
+        region: "europe",
+        image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRna5ldSF6dY913F_vMkUyX7qPdmgzcXN7IVDJ7wD48xg&s=10",
+        founded: "1753",
+        visitors: "5.8 Mln",
+        collectionSize: "8,000,000+",
+        name: { uz: "Britaniya muzeyi", ru: "Британский музей", en: "The British Museum" },
+        city: { uz: "London, Buyuk Britaniya", ru: "Лондон, Великобритания", en: "London, United Kingdom" },
+        style: { uz: "Neoklassitsizm & Katta hovli shisha tomi", ru: "Неоклассицизм и стеклянный купол Великого двора", en: "Greek Revival & Norman Foster Great Court" },
+        desc: {
+          uz: "Insoniyatning ikki million yillik tarixi va madaniyatiga bag'ishlangan dunyodagi ilk milliy ommaviy muzey. Uning 8 milliondan ortiq eksponatlari barcha qit'alar tarixini qamrab oladi.",
+          ru: "Первый в мире национальный публичный музей, посвящённый двум миллионам лет истории человечества. Коллекция насчитывает более 8 миллионов экспонатов со всех континентов.",
+          en: "The world's first national public museum, dedicated to two million years of human history and culture with a permanent collection of 8 million works."
+        },
+        highlights: {
+          uz: "Rozetta toshi (Misr iyerogliflari kaliti), Parfenon haykallari, Ossuriya qanotli buqalari, Oksus xazinasi.",
+          ru: "Розеттский камень, скульптуры Парфенона, ассирийские крылатые быки, Амударьинский клад.",
+          en: "The Rosetta Stone, Parthenon Sculptures, Assyrian winged bulls, and the Oxus Treasure."
+        }
+      },
+      {
+        id: "met",
+        region: "americas",
+        image: "https://images.unsplash.com/photo-1575223970966-76ae61ee7838?auto=format&fit=crop&w=1000&q=80https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQGaKhKHdX_aojPdR0f8WP_akzDL6wGipyOWpml3szjew&s=10",
+        founded: "1870",
+        visitors: "5.4 Mln",
+        collectionSize: "2,000,000+",
+        name: { uz: "Metropoliten san'at muzeyi (The Met)", ru: "Метрополитен-музей (The Met)", en: "The Metropolitan Museum of Art" },
+        city: { uz: "Nyu-York, AQSH", ru: "Нью-Йорк, США", en: "New York City, USA" },
+        style: { uz: "Boz-ar (Beaux-Arts) monumentalligi", ru: "Монументальный бозар", en: "Beaux-Arts Monumental Architecture" },
+        desc: {
+          uz: "G'arbiy yarimshardagi eng yirik san'at muzeyi. Manxettendagi Markaziy bog' (Central Park) yoqasida joylashgan bo'lib, Qadimgi Misrdan zamonaviy Amerika san'atigacha bo'lgan 17 kuratorlik bo'limiga ega.",
+          ru: "Крупнейший художественный музей Западного полушария, расположенный у Центрального парка Манхэттена. Охватывает 5 000 лет мирового искусства в 17 кураторских отделах.",
+          en: "The largest art museum in the Americas, situated along Manhattan's Museum Mile. Its 17 curatorial departments span 5,000 years of global creativity."
+        },
+        highlights: {
+          uz: "Dendur ibodatxonasi, Van Gog avtoportretlari, Yevropa rassomchiligi, Islom san'ati galereyasi.",
+          ru: "Храм Дендур, автопортреты Ван Гога, европейская живопись, галереи исламского искусства.",
+          en: "Temple of Dendur, Van Gogh portraits, European Old Masters, and the Islamic Art galleries."
+        }
+      },
+      {
+        id: "vatican",
+        region: "europe",
+        image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSFQLWhROlz8KkYidO1Y99QbSgm26xfCc4aCi4MJ0hwpA&s=10",
+        founded: "1506",
+        visitors: "6.8 Mln",
+        collectionSize: "70,000+",
+        name: { uz: "Vatikan muzeylari", ru: "Музеи Ватикана", en: "Vatican Museums" },
+        city: { uz: "Vatikan shahri", ru: "Ватикан", en: "Vatican City" },
+        style: { uz: "Uyg'onish davri (Renessans) & Barokko", ru: "Высокое Возрождение и Барокко", en: "High Renaissance & Baroque" },
+        desc: {
+          uz: "Papa Yuliy II tomonidan 1506-yilda asos solingan ulkan muzeylar majmuasi. Uning eng mashhur qismi — Mikelanjelo tomonidan bezatilgan Sikstin kapellasi va Bramante spiral zinapoyasidir.",
+          ru: "Грандиозный музейный комплекс, основанный папой Юлием II в 1506 году. Вершиной маршрута являются Сикстинская капелла с фресками Микеланджело и Станцы Рафаэля.",
+          en: "Founded by Pope Julius II in 1506, this vast complex houses centuries of papal art treasures culminating in Michelangelo's Sistine Chapel."
+        },
+        highlights: {
+          uz: "Sikstin kapellasi ('Odam Atoning yaratilishi'), Rafael zallari ('Afina maktabi'), Laokoon haykali.",
+          ru: "Сикстинская капелла («Сотворение Адама»), Станцы Рафаэля («Афинская школа»), группа Лаокоона.",
+          en: "Sistine Chapel ceiling, Raphael Rooms (The School of Athens), and the Laocoön Group sculpture."
+        }
+      },
+      {
+        id: "uffizi",
+        region: "europe",
+        image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTGTtCKvb09oGOt5hj4i6kLSnKaVF6fwYPt22_Yl9XpJA&s=10",
+        founded: "1581",
+        visitors: "4.0 Mln",
+        collectionSize: "100,000+",
+        name: { uz: "Uffitsi galereyasi", ru: "Галерея Уффици", en: "Uffizi Gallery" },
+        city: { uz: "Florensiya, Italiya", ru: "Флоренция, Италия", en: "Florence, Italy" },
+        style: { uz: "Italiya Renessansi (Jorjo Vazari)", ru: "Итальянский Ренессанс (Джорджо Вазари)", en: "Italian Renaissance (Giorgio Vasari)" },
+        desc: {
+          uz: "Uyg'onish davri san'atining dunyodagi eng boy xazinasi. Medichi sulolasi tomonidan to'plangan ushbu kolleksiya Florensiya markazida Arno daryosi bo'yida joylashgan.",
+          ru: "Богатейшее в мире собрание искусства эпохи Возрождения, созданное династией Медичи в самом сердце Флоренции на берегу реки Арно.",
+          en: "The world's premier repository of Italian Renaissance art, originated from the private collections of the Medici family in Florence."
+        },
+        highlights: {
+          uz: "Sandro Bottichelli 'Veneraning tug'ilishi' va 'Bahor', Leonardo, Mikelanjelo, Karavadjo asarlari.",
+          ru: "«Рождение Венеры» и «Весна» Сандро Боттичелли, шедевры Леонардо, Микеланджело и Караваджо.",
+          en: "Botticelli's The Birth of Venus and Primavera, alongside works by Leonardo, Michelangelo, and Caravaggio."
+        }
+      },
+      {
+        id: "prado",
+        region: "europe",
+        image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRLozbTalcO0w5cqSKgJIO4zdw6F_0zRVBE09Rujbu4kw&s=10",
+        founded: "1819",
+        visitors: "3.2 Mln",
+        collectionSize: "35,000+",
+        name: { uz: "Prado milliy muzeyi", ru: "Национальный музей Прадо", en: "Museo Nacional del Prado" },
+        city: { uz: "Madrid, Ispaniya", ru: "Мадрид, Испания", en: "Madrid, Spain" },
+        style: { uz: "Ispan neoklassitsizmi (Xuan de Vilyanueva)", ru: "Испанский неоклассицизм", en: "Spanish Neoclassicism" },
+        desc: {
+          uz: "Ispaniya qirollik kolleksiyalari asosida tashkil etilgan Yevropa tasviriy san'atining eng nufuzli muzeylaridan biri. Velaskes, Goya va El Greko ijodining eng mukammal to'plamiga ega.",
+          ru: "Главный национальный художественный музей Испании, обладающий непревзойдёнными собраниями Веласкеса, Франсиско Гойи, Эль Греко и Иеронима Босха.",
+          en: "Spain's premier national art museum, renowned for housing the finest collections of Diego Velázquez, Francisco Goya, El Greco, and Hieronymus Bosch."
+        },
+        highlights: {
+          uz: "Velaskes 'Meninalar' (Las Meninas), Ieronim Bosx 'Yer lazzatlari bog'i', Goya asarlari.",
+          ru: "«Менины» Диего Веласкеса, «Сад земных наслаждений» Босха, «Чёрные картины» Гойи.",
+          en: "Velázquez's Las Meninas, Hieronymus Bosch's The Garden of Earthly Delights, and Goya's Black Paintings."
+        }
+      },
+      {
+        id: "rijksmuseum",
+        region: "europe",
+        image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTG-JJun-UB39POi2Jzg6lsTRBu7nrt3-56iToIb7NKKg&s=10",
+        founded: "1800",
+        visitors: "2.7 Mln",
+        collectionSize: "1,000,000+",
+        name: { uz: "Reyksmuzeum (Rijksmuseum)", ru: "Рейксмюсеум", en: "Rijksmuseum" },
+        city: { uz: "Amsterdam, Niderlandiya", ru: "Амстердам, Нидерланды", en: "Amsterdam, Netherlands" },
+        style: { uz: "Neogotika & Uyg'onish uyg'unligi", ru: "Неоготика и ренессанс (Питер Кёйперс)", en: "Gothic & Renaissance Revival" },
+        desc: {
+          uz: "Niderlandiya san'ati va tarixining bosh milliy muzeyi. Gollandiya oltin asri rassomlari Rembrandt, Yan Vermeer va Frans Xalsning o'lmas asarlari shu yerda saqlanadi.",
+          ru: "Главный национальный музей Нидерландов, прославленный шедеврами Золотого века голландской живописи — Рембрандта, Яна Вермеера и Франса Халса.",
+          en: "The Dutch national museum dedicated to arts and history, celebrated worldwide for Dutch Golden Age masterpieces by Rembrandt and Johannes Vermeer."
+        },
+        highlights: {
+          uz: "Rembrandt 'Tungi qorovul' (The Night Watch), Yan Vermeer 'Sut sotuvchi ayol', Kuyper kutubxonasi.",
+          ru: "«Ночной дозор» Рембрандта, «Молочница» Яна Вермеера, историческая библиотека Кёйперса.",
+          en: "Rembrandt's The Night Watch, Vermeer's The Milkmaid, and the iconic Cuypers Library."
+        }
+      },
+      {
+        id: "tokyo",
+        region: "asia",
+        image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTuGIRSpa6ZfRLLEPS9uMDqUgz7jK_miGbZHWX_D8uUNA&s=10",
+        founded: "1872",
+        visitors: "2.4 Mln",
+        collectionSize: "120,000+",
+        name: { uz: "Tokio milliy muzeyi", ru: "Токийский национальный музей", en: "Tokyo National Museum" },
+        city: { uz: "Tokio, Yaponiya", ru: "Токио, Япония", en: "Tokyo, Japan" },
+        style: { uz: "Imperator toji uslubi (Teikan-yoshiki)", ru: "Стиль Императорской короны", en: "Imperial Crown Style (Teikan-yoshiki)" },
+        desc: {
+          uz: "Yaponiyadagi eng qadimiy va eng yirik muzey (Ueno bog'ida joylashgan). Yaponiya va Osiyo xalqlarining qadimiy san'ati, samuray zirhlari, qilichlari va Ukiyo-e gravyuralarining eng boy to'plamiga ega.",
+          ru: "Старейший и крупнейший музей Японии, расположенный в парке Уэно. Обладает крупнейшей в мире коллекцией японского искусства, самурайских доспехов и гравюр укиё-э.",
+          en: "Japan's oldest and largest national museum in Ueno Park, holding the world's finest collection of Japanese antiquities, samurai armor, katana swords, and ukiyo-e prints."
+        },
+        highlights: {
+          uz: "Milliy xazina maqomidagi samuray qilichlari, Xokusay gravyuralari, Xoryudzi ibodatxonasi xazinalari.",
+          ru: "Самурайские мечи — Национальные сокровища Японии, гравюры Хокусая, сокровища храма Хорю-дзи.",
+          en: "National Treasure samurai swords, Hokusai woodblock prints, and the Gallery of Horyuji Treasures."
+        }
+      },
+      {
+        id: "egyptian",
+        region: "africa",
+        image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRokoiELlI6jzVtOfXd0ZXStlfLvSUTDhIAJZYIR-69TA&s=10",
+        founded: "1902 / 2024",
+        visitors: "4.5 Mln",
+        collectionSize: "100,000+",
+        name: { uz: "Katta Misr muzeyi (Giza / Qohira)", ru: "Большой Египетский музей (Гиза / Каир)", en: "Grand Egyptian Museum (Giza / Cairo)" },
+        city: { uz: "Giza / Qohira, Misr", ru: "Гиза / Каир, Египет", en: "Giza / Cairo, Egypt" },
+        style: { uz: "Zamonaviy monumental piramida me'morchiligi", ru: "Современная монументальная архитектура у пирамид", en: "Modern Monumental Pyramid-Aligned Architecture" },
+        desc: {
+          uz: "Giza piramidalari yonida barpo etilgan bitta sivilizatsiyaga bag'ishlangan dunyodagi eng yirik arxeologik muzey. Fir'avn Tutanxamon maqbarasidan topilgan barcha 5,000 dan ortiq xazina ilk bor to'liq holda shu yerda namoyish etiladi.",
+          ru: "Крупнейший в мире археологический музей, посвящённый одной цивилизации, расположенный у пирамид Гизы. Впервые представляет полную коллекцию из 5 000 сокровищ гробницы Тутанхамона.",
+          en: "The world's largest archaeological museum complex dedicated to a single civilization, situated beside the Pyramids of Giza and housing the complete 5,000-piece Tutankhamun collection."
+        },
+        highlights: {
+          uz: "Tutanxamonning oltin niqobi, Ramses II ning ulkan haykali, Qirollik mumiyolari va Quyosh qayig'i.",
+          ru: "Золотая погребальная маска Тутанхамона, колосс Рамсеса II, Солнечная ладья Хеопса.",
+          en: "Tutankhamun's Golden Death Mask, Colossal Statue of Ramses II, and Khufu's Solar Boat."
+        }
+      }
+    ];
+
+    // ==========================================
+    // 3. ICONIC MASTERPIECES & ARTIFACTS DATA
+    // ==========================================
+    const masterpiecesData = [
+      {
+        id: "mona-lisa",
+        image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQfZ0aNTUsZZThJM4L5w_ctqBPnZRYsvKxANs2Hx36t2g&s=10",
+        fallback: "https://images.unsplash.com/photo-1579783902614-a3fb3927b6a5?auto=format&fit=crop&w=800&q=80",
+        year: "1503 – 1519",
+        medium: "Oil on poplar panel (77 × 53 cm)",
+        title: { uz: "Mona Liza (Jokonda)", ru: "Мона Лиза (Джоконда)", en: "Mona Lisa" },
+        artist: { uz: "Leonardo da Vinchi", ru: "Леонардо да Винчи", en: "Leonardo da Vinci" },
+        museum: { uz: "Luvr muzeyi, Parij", ru: "Лувр, Париж", en: "Louvre Museum, Paris" },
+        desc: {
+          uz: "Dunyodagi eng mashhur rangtasvir asari. Leonardo da Vinchi 'sfumato' (tutunsimon yumshoq soyalar) texnikasi yordamida Liza del Jokondoning sirli tabassumini yaratgan.",
+          ru: "Самая знаменитая картина в истории искусства. Используя технику сфумато, Леонардо да Винчи создал неуловимую, загадочную улыбку Лизы дель Джокондо.",
+          en: "The world's most famous portrait. Using his signature sfumato technique, Leonardo da Vinci achieved Lisa del Giocondo's enigmatic, shifting smile."
+        },
+        fact: {
+          uz: "Mona Liza o'zining maxsus mikroiqlimli zalida o'q o'tmas shisha ortida saqlanadi va yiliga 8 milliondan ortiq tomoshabinni jalb qiladi.",
+          ru: "Картина хранится в отдельном зале за пуленепробиваемым стеклом с собственным микроклиматом.",
+          en: "Displayed behind bulletproof climate-controlled glass, the Mona Lisa has its own dedicated gallery room at the Louvre."
+        }
+      },
+      {
+        id: "starry-night",
+        image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSgUyHtggAkhydQwzulqdsh1uNye_81E-ohYRdAqnQ1kg&s=10",
+        fallback: "https://images.unsplash.com/photo-1541961017774-22349e4a1262?auto=format&fit=crop&w=800&q=80",
+        year: "1889",
+        medium: "Oil on canvas (73.7 × 92.1 cm)",
+        title: { uz: "Yulduzli tun", ru: "Звёздная ночь", en: "The Starry Night" },
+        artist: { uz: "Vinsent van Gog", ru: "Винсент Ван Гог", en: "Vincent van Gogh" },
+        museum: { uz: "Zamonaviy san'at muzeyi (MoMA), Nyu-York", ru: "Музей современного искусства (MoMA), Нью-Йорк", en: "Museum of Modern Art (MoMA), New York" },
+        desc: {
+          uz: "Post-impressionizmning eng buyuk durdonasi. Van Gog bu asarni Fransiyaning Sen-Remi shahridagi shifoxona derazasidan quyosh chiqishidan oldingi osmonga qarab chizgan.",
+          ru: "Вершина постимпрессионизма, написанная Ван Гогом в Сен-Реми-де-Прованс по впечатлению от предрассветного неба за окном.",
+          en: "A pinnacle of Post-Impressionism painted by Van Gogh in Saint-Rémy-de-Provence, depicting the swirling pre-dawn sky over an idealized village."
+        },
+        fact: {
+          uz: "Fiziklar Van Gog mo'yqalamining aylanma zarbalari suyuqlik va gazlardagi turbulentlikning matematik qonunlariga mos kelishini aniqlashgan.",
+          ru: "Физики обнаружили, что вихревые мазки Ван Гога поразительно точно воспроизводят математическую структуру турбулентности.",
+          en: "Physicists have found that the swirling brushstrokes in The Starry Night remarkably mirror the mathematical patterns of fluid turbulence."
+        }
+      },
+      {
+        id: "night-watch",
+        image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTYHRneqwjTj97ZI4zj7mvWwAqh3pZuxcehmsTuf19wkA&s=10",
+        fallback: "https://images.unsplash.com/photo-1578301978693-85fa9c0320b9?auto=format&fit=crop&w=800&q=80",
+        year: "1642",
+        medium: "Oil on canvas (363 × 437 cm)",
+        title: { uz: "Tungi qorovul", ru: "Ночной дозор", en: "The Night Watch" },
+        artist: { uz: "Rembrandt van Reyn", ru: "Рембрандт ван Рейн", en: "Rembrandt van Rijn" },
+        museum: { uz: "Reyksmuzeum, Amsterdam", ru: "Рейксмюсеум, Амстердам", en: "Rijksmuseum, Amsterdam" },
+        desc: {
+          uz: "Gollandiya oltin asrining eng mashhur guruh portreti. Rembrandt statik saf o'rniga kapitan Frans Banning Kok boshchiligidagi askarlarning harakatdagi dramatizmini mahorat bilan tasvirlagan.",
+          ru: "Знаменитый групповой портрет Золотого века голландской живописи, поражающий драматической игрой света и тени (кьяроскуро) и динамикой движения.",
+          en: "The crowning masterpiece of the Dutch Golden Age, famed for its colossal scale, dramatic chiaroscuro lighting, and dynamic sense of motion."
+        },
+        fact: {
+          uz: "Aslida sahna kunduz kuni tasvirlangan, biroq asrlar davomida ustidagi lak qorayib ketgani uchun XIX asrda 'Tungi qorovul' deb nomlangan.",
+          ru: "На самом деле действие происходит днём, но из-за потемневшего за века лака в XIX веке картину прозвали «Ночным дозором».",
+          en: "The scene actually takes place in daytime; centuries of darkened varnish led 19th-century viewers to mistake it for a night scene."
+        }
+      },
+      {
+        id: "birth-of-venus",
+        image: "data:image/jpeg;base64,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",
+        fallback: "https://images.unsplash.com/photo-1577083552431-6e5fd01aa342?auto=format&fit=crop&w=800&q=80",
+        year: "c. 1485",
+        medium: "Tempera on canvas (172.5 × 278.9 cm)",
+        title: { uz: "Veneraning tug'ilishi", ru: "Рождение Венеры", en: "The Birth of Venus" },
+        artist: { uz: "Sandro Bottichelli", ru: "Сандро Боттичелли", en: "Sandro Botticelli" },
+        museum: { uz: "Uffitsi galereyasi, Florensiya", ru: "Галерея Уффици, Флоренция", en: "Uffizi Gallery, Florence" },
+        desc: {
+          uz: "Ilk Uyg'onish davrining ramziy asari. Unda dengiz ko'pigidan tug'ilgan muhabbat va go'zallik ma'budasi Veneraning ulkan chig'anoqda Kipr oroli qirg'og'iga suzib kelishi tasvirlangan.",
+          ru: "Символ итальянского Возрождения, изображающий богиню любви и красоты Венеру, приплывающую на морской раковине к берегу острова Кипр.",
+          en: "An icon of the Early Italian Renaissance depicting the goddess Venus arriving at the shore of Cyprus on a giant scallop shell after her birth from sea foam."
+        },
+        fact: {
+          uz: "O'sha davrda kartinalar asosan yog'och taxtaga chizilgan bo'lsa-da, Bottichelli bu ulkan asar uchun birinchilardan bo'lib zig'ir mato (xolst) ishlatgan.",
+          ru: "Боттичелли одним из первых в Италии использовал для столь масштабной картины холст вместо традиционной деревянной доски.",
+          en: "Botticelli was among the earliest Italian masters to paint a large-scale mythological work on canvas rather than wood panel."
+        }
+      },
+      {
+        id: "rosetta-stone",
+        image: "data:image/jpeg;base64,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",
+        fallback: "https://images.unsplash.com/photo-1568322445389-f64ac2515020?auto=format&fit=crop&w=800&q=80",
+        year: "196 BCE",
+        medium: "Granodiorite stele (112.3 × 75.7 cm)",
+        title: { uz: "Rozetta toshi", ru: "Розеттский камень", en: "The Rosetta Stone" },
+        artist: { uz: "Qadimgi Misr (Ptolemey V davri)", ru: "Древний Египет (Птолемей V)", en: "Ancient Egypt (Ptolemy V Era)" },
+        museum: { uz: "Britaniya muzeyi, London", ru: "Британский музей, Лондон", en: "The British Museum, London" },
+        desc: {
+          uz: "1799-yilda Misrda topilgan granodiorit plita. Unda bir xil matn uch xil yozuvda — Qadimgi Misr iyerogliflari, demotik yozuv va Qadimgi yunon tilida bitilgan.",
+          ru: "Плита из гранодиорита, найденная в 1799 году в Египте. Содержит один и тот же указ на трёх языках: древнеегипетских иероглифах, демотическом письме и древнегреческом.",
+          en: "Discovered in Egypt in 1799, this granodiorite stele features the same decree inscribed in three scripts: Ancient Egyptian hieroglyphs, Demotic script, and Ancient Greek."
+        },
+        fact: {
+          uz: "1822-yilda fransuz olimi Jan-Fransua Shampolyon aynan Rozetta toshi yordamida ming yillar davomida unutilgan Misr iyerogliflarini o'qish kalitini topdi.",
+          ru: "В 1822 году Жан-Франсуа Шампольон с помощью Розеттского камня расшифровал древнеегипетские иероглифы.",
+          en: "In 1822, French scholar Jean-François Champollion used the stone to finally decipher Ancient Egyptian hieroglyphs."
+        }
+      },
+      {
+        id: "great-wave",
+        image: "data:image/jpeg;base64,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",
+        fallback: "https://images.unsplash.com/photo-1528164344705-47542687000d?auto=format&fit=crop&w=800&q=80",
+        year: "1831",
+        medium: "Polychrome woodblock print (Ukiyo-e)",
+        title: { uz: "Kanagavadagi ulkan to'lqin", ru: "Большая волна в Канагаве", en: "The Great Wave off Kanagawa" },
+        artist: { uz: "Katsusika Xokusay", ru: "Кацусика Хокусай", en: "Katsushika Hokusai" },
+        museum: { uz: "Tokio milliy muzeyi & The Met", ru: "Токийский нац. музей и Метрополитен", en: "Tokyo National Museum & The Met" },
+        desc: {
+          uz: "Yaponiya tasviriy san'atining (Ukiyo-e) dunyodagi eng mashhur asari. Unda ulkan okean to'lqinining baliqchi qayiqlariga tahdid solishi va uzoqda sokin turgan Fudziyama tog'i tasvirlangan.",
+          ru: "Самое известное произведение японского искусства укиё-э, изображающее гигантскую волну, нависающую над лодками рыбаков на фоне спокойной горы Фудзи.",
+          en: "The most recognizable work of Japanese ukiyo-e woodblock art, depicting a towering wave threatening fishing boats with Mount Fuji framed calmly in the distance."
+        },
+        fact: {
+          uz: "Xokusay ushbu asarni 70 yoshida yaratgan va Yevropada 'Prussiya ko'ki' (Prussian blue) bo'yog'ini qo'llab Yaponiya san'atida inqilob qilgan.",
+          ru: "Хокусай создал этот шедевр в возрасте 70 лет, применив пигмент «берлинская лазурь».",
+          en: "Hokusai created this masterpiece at age 70, pioneering the use of imported Prussian blue pigment in Japanese prints."
+        }
+      }
+    ];
+
+    // ==========================================
+    // 4. ARCHITECTURAL ERAS DATA (4 ERAS)
+    // ==========================================
+    const architecturalEras = [
+      {
+        code: "I",
+        period: { uz: "Antik davr (Mil. avv. III asr – V asr)", ru: "Античность (III в. до н. э. – V в.)", en: "Classical Antiquity (3rd C. BCE – 5th C. CE)" },
+        title: { uz: "Ilk 'Museion' va Antik Xazinalar", ru: "Первый «Мусейон» и античные собрания", en: "The First 'Museion' & Classical Collections" },
+        icon: "🏛️",
+        desc: {
+          uz: "'Muzey' so'zi qadimgi yunoncha 'Museion' — san'at va ilm ilhomchilari bo'lgan muzalar ibodatxonasi nomidan kelib chiqqan. Iskandariya Museioni qadimgi dunyoning eng buyuk ilmiy va madaniy markazi bo'lgan.",
+          ru: "Слово «музей» происходит от древнегреческого «Мусейон» — святилища муз. Знаменитый Александрийский Мусейон был главным научным и культурным центром античного мира.",
+          en: "Derived from the Greek 'Mouseion' (Temple of the Muses), the ancient Museion of Alexandria served as the classical world's premier center of scholarship and curated treasures."
+        },
+        examples: { uz: "Iskandariya Museioni, Pergam kutubxonasi, Rim Kapitoliy kolleksiyalari", ru: "Александрийский Мусейон, Пергамская библиотека, собрания Капитолия", en: "Museion of Alexandria, Library of Pergamon, Roman Capitoline Collections" }
+      },
+      {
+        code: "II",
+        period: { uz: "Uyg'onish davri (XV – XVII asrlar)", ru: "Эпоха Возрождения (XV – XVII вв.)", en: "The Renaissance (15th – 17th Centuries)" },
+        title: { uz: "Qirollik Saroylari va 'Kunstkamera'", ru: "Королевские дворцы и «Кунсткамеры»", en: "Renaissance Palaces & Cabinets of Curiosities" },
+        icon: "👑",
+        desc: {
+          uz: "Renessans davrida Medichi kabi hukmdorlar va olimlar antik haykallar, noyob minerallar hamda kartinalarni maxsus saroy galereyalarida ('Galleria' va 'Wunderkammer') to'play boshladilar.",
+          ru: "В эпоху Ренессанса правители вроде Медичи и учёные начали создавать дворцовые галереи и «кабинеты редкостей» (кунсткамеры) для хранения античных статуй и картин.",
+          en: "During the Renaissance, patrons like the Medici family established dedicated palace galleries and 'Cabinets of Curiosities' to preserve classical sculptures, paintings, and natural wonders."
+        },
+        examples: { uz: "Uffitsi saroyi (1581), Vatikan Belveder hovlisi (1506), Ashmol muzeyi (1683)", ru: "Дворец Уффици (1581), Бельведер Ватикана (1506), Музей Ашмола (1683)", en: "Uffizi Palace (1581), Vatican Belvedere (1506), Ashmolean Museum (1683)" }
+      },
+      {
+        code: "III",
+        period: { uz: "Ma'rifatparvarlik va XIX asr", ru: "Эпоха Просвещения и XIX век", en: "Enlightenment & 19th-Century Public Museums" },
+        title: { uz: "Ommaviy Milliy Muzeylar Davri", ru: "Эпоха публичных национальных музеев", en: "The Golden Age of Public National Museums" },
+        icon: "🏰",
+        desc: {
+          uz: "XVIII asr oxiri va XIX asrda shaxsiy qirollik kolleksiyalari keng jamoatchilik uchun ochildi. Ulug'vor yunon-rim ustunli neoklassik va barokko saroylari millat g'ururiga aylandi.",
+          ru: "В конце XVIII и в XIX веке королевские сокровищницы открылись для всех граждан. Величественные здания с колоннадами стали символами национального просвещения.",
+          en: "In the late 18th and 19th centuries, royal collections opened to the public. Grand neoclassical temples of art and baroque palaces became monuments to public education."
+        },
+        examples: { uz: "Luvr (1793), Britaniya muzeyi (1753), Prado (1819), The Met (1870)", ru: "Лувр (1793), Британский музей (1753), Прадо (1819), Метрополитен (1870)", en: "The Louvre (1793), British Museum (1753), Prado (1819), The Met (1870)" }
+      },
+      {
+        code: "IV",
+        period: { uz: "XX – XXI asrlar (Zamonaviy davr)", ru: "XX – XXI века (Современность)", en: "20th – 21st Centuries (Modern Icons)" },
+        title: { uz: "Shisha, Titan va Futuristik Mo'jizalar", ru: "Стекло, титан и футуристические шедевры", en: "Glass, Titanium & Futuristic Landmarks" },
+        icon: "✨",
+        desc: {
+          uz: "Zamonaviy muzey binolarining o'zi ham san'at asariga aylandi: Luvr shisha piramidasi, Bilbaodagi titan Guggenxaym muzeyi, Toshkentdagi Temuriylar muzeyi va Gizadagi Katta Misr muzeyi.",
+          ru: "Современные здания музеев сами стали шедеврами искусства: стеклянная пирамида Лувра, титановый музей Гуггенхайма в Бильбао, Музей Темуридов в Ташкенте и Большой Египетский музей.",
+          en: "Contemporary museum buildings have become sculptures themselves—from the Louvre Pyramid and Guggenheim Bilbao to the Timurid Museum in Tashkent and Grand Egyptian Museum."
+        },
+        examples: { uz: "Luvr piramidasi (1989), Temuriylar muzeyi (1996), Katta Misr muzeyi (2024)", ru: "Пирамида Лувра (1989), Музей Темуридов (1996), Большой Египетский музей (2024)", en: "Louvre Pyramid (1989), Timurid Museum (1996), Grand Egyptian Museum (2024)" }
+      }
+    ];
+
+    // ==========================================
+    // 5. INTERACTIVE QUIZ QUESTIONS (6 QUESTIONS)
+    // ==========================================
+    const quizQuestions = [
+      {
+        q: {
+          uz: "Leonardo da Vinchining mashhur 'Mona Liza' kartinasi qaysi muzeyda saqlanadi?",
+          ru: "В каком музее хранится знаменитая картина Леонардо да Винчи «Мона Лиза»?",
+          en: "In which museum is Leonardo da Vinci's famous 'Mona Lisa' housed?"
+        },
+        options: {
+          uz: ["Britaniya muzeyi (London)", "Luvr muzeyi (Parij)", "Uffitsi galereyasi (Florensiya)", "Prado muzeyi (Madrid)"],
+          ru: ["Британский музей (Лондон)", "Лувр (Париж)", "Галерея Уффици (Флоренция)", "Прадо (Мадрид)"],
+          en: ["The British Museum (London)", "Louvre Museum (Paris)", "Uffizi Gallery (Florence)", "Museo del Prado (Madrid)"]
+        },
+        answer: 1
+      },
+      {
+        q: {
+          uz: "Qadimgi Misr iyerogliflarini o'qish kaliti bo'lgan 'Rozetta toshi' qaysi muzeyda joylashgan?",
+          ru: "В каком музее находится «Розеттский камень», позволивший расшифровать египетские иероглифы?",
+          en: "Which museum houses the 'Rosetta Stone', the key to deciphering Ancient Egyptian hieroglyphs?"
+        },
+        options: {
+          uz: ["Britaniya muzeyi", "Davlat Ermitaji", "Tokio milliy muzeyi", "Reyksmuzeum"],
+          ru: ["Британский музей", "Государственный Эрмитаж", "Токийский национальный музей", "Рейксмюсеум"],
+          en: ["The British Museum", "State Hermitage Museum", "Tokyo National Museum", "Rijksmuseum"]
+        },
+        answer: 0
+      },
+      {
+        q: {
+          uz: "Toshkent markazidagi moviy gumbazli Temuriylar tarixi davlat muzeyi nechanchi yilda ochilgan?",
+          ru: "В каком году был открыт Государственный музей истории Темуридов с бирюзовым куполом в Ташкенте?",
+          en: "In what year was the turquoise-domed State Museum of the Timurids opened in Tashkent?"
+        },
+        options: {
+          uz: ["1991-yil", "1996-yil", "2001-yil", "2010-yil"],
+          ru: ["1991 год", "1996 год", "2001 год", "2010 год"],
+          en: ["1991", "1996", "2001", "2010"]
+        },
+        answer: 1
+      },
+      {
+        q: {
+          uz: "Mikelanjelo tomonidan shifti bezatilgan mashhur Sikstin kapellasi qaysi muzey majmuasiga kiradi?",
+          ru: "В состав какого музейного комплекса входит знаменитая Сикстинская капелла с фресками Микеланджело?",
+          en: "Which museum complex includes the famous Sistine Chapel painted by Michelangelo?"
+        },
+        options: {
+          uz: ["Luvr muzeyi", "Uffitsi galereyasi", "Vatikan muzeylari", "The Met"],
+          ru: ["Лувр", "Галерея Уффици", "Музеи Ватикана", "Метрополитен-музей"],
+          en: ["Louvre Museum", "Uffizi Gallery", "Vatican Museums", "The Met"]
+        },
+        answer: 2
+      },
+      {
+        q: {
+          uz: "Rembrandtning mashhur 'Tungi qorovul' (The Night Watch) asari qaysi shahardagi Reyksmuzeumda saqlanadi?",
+          ru: "В каком городе находится Рейксмюсеум, где хранится «Ночной дозор» Рембрандта?",
+          en: "In which city is the Rijksmuseum located, home to Rembrandt's 'The Night Watch'?"
+        },
+        options: {
+          uz: ["Bryussel", "Amsterdam", "Vena", "Berlin"],
+          ru: ["Брюссель", "Амстердам", "Вена", "Берлин"],
+          en: ["Brussels", "Amsterdam", "Vienna", "Berlin"]
+        },
+        answer: 1
+      },
+      {
+        q: {
+          uz: "Sankt-Peterburgdagi Davlat Ermitaji muzeyiga 1764-yilda kim asos solgan?",
+          ru: "Кто основал Государственный Эрмитаж в Санкт-Петербурге в 1764 году?",
+          en: "Who founded the State Hermitage Museum in Saint Petersburg in 1764?"
+        },
+        options: {
+          uz: ["Pyotr I", "Yekaterina II", "Aleksandr I", "Nikolay II"],
+          ru: ["Пётр I", "Екатерина II", "Александр I", "Николай II"],
+          en: ["Peter the Great", "Catherine the Great", "Alexander I", "Nicholas II"]
+        },
+        answer: 1
+      }
+    ];
+
+    // ==========================================
+    // 6. STATE & RENDERING LOGIC
+    // ==========================================
+    let currentLang = 'uz';
+    let currentRegion = 'all';
+    let searchQuery = '';
+    let selectedEraIdx = 0;
+    let quizStep = 0;
+    let quizScore = 0;
+    let quizAnswered = false;
+
+    // Day / Night Theme Initialization
+    function initTheme() {
+      const savedTheme = localStorage.getItem('mw-theme');
+      if (savedTheme === 'light') {
+        document.documentElement.classList.remove('dark');
+      } else {
+        document.documentElement.classList.add('dark'); // Default Night Velvet Gallery mode
+      }
+      updateThemeLabel();
+    }
+
+    function toggleTheme() {
+      document.documentElement.classList.toggle('dark');
+      const isDark = document.documentElement.classList.contains('dark');
+      localStorage.setItem('mw-theme', isDark ? 'dark' : 'light');
+      updateThemeLabel();
+    }
+
+    function updateThemeLabel() {
+      const isDark = document.documentElement.classList.contains('dark');
+      const labelEl = document.getElementById('theme-label');
+      if (labelEl) {
+        labelEl.textContent = isDark ? i18n[currentLang].theme_night : i18n[currentLang].theme_day;
+      }
+    }
+
+    // Language Switcher
+    function setLanguage(lang) {
+      currentLang = lang;
+      localStorage.setItem('mw-lang', lang);
+      document.documentElement.lang = lang;
+
+      ['uz', 'ru', 'en'].forEach(code => {
+        const btn = document.getElementById(`lang-${code}`);
+        if (code === lang) {
+          btn.className = 'lang-btn px-2.5 py-1.5 rounded-lg text-xs font-bold transition-all bg-gold-500 text-stone-950 shadow-sm';
+        } else {
+          btn.className = 'lang-btn px-2.5 py-1.5 rounded-lg text-xs font-bold transition-all text-stone-600 dark:text-stone-300 hover:text-gold-600 dark:hover:text-gold-400';
+        }
+      });
+
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (i18n[lang][key]) {
+          el.textContent = i18n[lang][key];
+        }
+      });
+
+      const searchInput = document.getElementById('museum-search');
+      if (searchInput) {
+        searchInput.placeholder = i18n[lang].search_placeholder;
+      }
+
+      updateThemeLabel();
+      renderMuseums();
+      renderMasterpieces();
+      renderEras();
+      renderQuiz();
+    }
+
+    // Filter & Search Museums
+    function filterMuseums(region) {
+      currentRegion = region;
+      document.querySelectorAll('.filter-btn').forEach(btn => {
+        if (btn.getAttribute('data-filter') === region) {
+          btn.className = 'filter-btn px-3.5 py-2 rounded-xl text-xs font-bold transition-all bg-gold-500 text-stone-950 shadow-md';
+        } else {
+          btn.className = 'filter-btn px-3.5 py-2 rounded-xl text-xs font-bold transition-all bg-stone-200 dark:bg-gallery-800 text-stone-700 dark:text-stone-300 hover:bg-stone-300 dark:hover:bg-gallery-700';
+        }
+      });
+      renderMuseums();
+    }
+
+    function handleSearch(val) {
+      searchQuery = val.trim().toLowerCase();
+      renderMuseums();
+    }
+
+    function renderMuseums() {
+      const grid = document.getElementById('museums-grid');
+      const filtered = museumsData.filter(m => {
+        const matchesRegion = currentRegion === 'all' || m.region === currentRegion;
+        const matchesSearch = !searchQuery ||
+          m.name[currentLang].toLowerCase().includes(searchQuery) ||
+          m.city[currentLang].toLowerCase().includes(searchQuery) ||
+          m.highlights[currentLang].toLowerCase().includes(searchQuery);
+        return matchesRegion && matchesSearch;
+      });
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `
+          <div class="col-span-full text-center py-12 text-stone-500 dark:text-stone-400 font-medium">
+            🏛️ ${i18n[currentLang].no_results}
+          </div>
+        `;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(m => `
+        <article class="group bg-white dark:bg-gallery-900 rounded-3xl overflow-hidden border border-stone-200 dark:border-stone-800 shadow-lg hover:shadow-2xl hover:border-gold-500/50 transition-all duration-300 flex flex-col">
+          <div class="relative h-56 overflow-hidden bg-gallery-950">
+            <img 
+              src="${m.image}" 
+              alt="${m.name[currentLang]}" 
+              class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+              loading="lazy"
+              onerror="this.src='https://placehold.co/800x600/131117/d4af37?text=MUSEUM'"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-gallery-950/90 via-gallery-950/20 to-transparent"></div>
+            <span class="absolute top-3 left-3 px-3 py-1 rounded-full text-xs font-bold bg-gallery-950/80 text-gold-300 border border-gold-500/40 backdrop-blur-md">
+              📍 ${m.city[currentLang]}
+            </span>
+            <div class="absolute bottom-3 left-4 right-4 text-white">
+              <h3 class="font-display font-bold text-lg sm:text-xl leading-snug">${m.name[currentLang]}</h3>
+              <p class="text-xs text-stone-300 mt-0.5 line-clamp-1">${m.style[currentLang]}</p>
+            </div>
+          </div>
+
+          <div class="p-5 flex-1 flex flex-col justify-between">
+            <div>
+              <div class="grid grid-cols-3 gap-2 text-xs mb-4 p-2.5 rounded-2xl bg-gallery-alabaster dark:bg-gallery-950 border border-stone-200/60 dark:border-stone-800">
+                <div class="text-center">
+                  <span class="text-stone-500 block text-[11px]">${i18n[currentLang].label_founded}</span>
+                  <span class="font-bold font-mono text-stone-800 dark:text-stone-200">${m.founded}</span>
+                </div>
+                <div class="text-center border-x border-stone-200 dark:border-stone-800">
+                  <span class="text-stone-500 block text-[11px]">${i18n[currentLang].label_visitors}</span>
+                  <span class="font-bold font-mono text-gold-700 dark:text-gold-400">${m.visitors}</span>
+                </div>
+                <div class="text-center">
+                  <span class="text-stone-500 block text-[11px]">${i18n[currentLang].label_collection}</span>
+                  <span class="font-bold font-mono text-stone-800 dark:text-stone-200">${m.collectionSize}</span>
+                </div>
+              </div>
+              <p class="text-sm text-stone-600 dark:text-stone-300 line-clamp-3 mb-5 leading-relaxed">
+                ${m.desc[currentLang]}
+              </p>
+            </div>
+
+            <button onclick="openMuseumModal('${m.id}')" class="w-full py-2.5 px-4 rounded-xl bg-stone-900 dark:bg-gallery-800 hover:bg-gold-500 dark:hover:bg-gold-500 text-white hover:text-stone-950 text-sm font-bold transition-colors flex items-center justify-center gap-2">
+              <span>${i18n[currentLang].btn_details}</span>
+              <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+            </button>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    // Render Iconic Masterpieces
+    function renderMasterpieces() {
+      const grid = document.getElementById('masterpieces-grid');
+      grid.innerHTML = masterpiecesData.map(art => `
+        <div onclick="openArtworkModal('${art.id}')" class="cursor-pointer group bg-white dark:bg-gallery-950 rounded-3xl overflow-hidden border border-stone-200 dark:border-stone-800 shadow-lg hover:shadow-2xl hover:border-gold-500/60 transition-all duration-300 flex flex-col">
+          <div class="relative h-64 overflow-hidden bg-stone-900 p-3">
+            <div class="w-full h-full rounded-2xl overflow-hidden relative museum-frame">
+              <img 
+                src="${art.image}" 
+                alt="${art.title[currentLang]}" 
+                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                loading="lazy"
+                onerror="this.onerror=null;this.src='${art.fallback}'"
+              />
+              <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent"></div>
+              <span class="absolute top-3 right-3 px-2.5 py-1 rounded-lg text-[11px] font-mono font-bold bg-black/70 text-gold-300 backdrop-blur-md">
+                ${art.year}
+              </span>
+              <div class="absolute bottom-3 left-3.5 right-3.5 text-white">
+                <h3 class="font-display font-bold text-lg leading-tight">${art.title[currentLang]}</h3>
+                <p class="text-xs text-gold-300 font-medium mt-0.5">${art.artist[currentLang]}</p>
+              </div>
+            </div>
+          </div>
+          <div class="px-6 pb-6 pt-2 flex-1 flex flex-col justify-between space-y-4">
+            <p class="text-sm text-stone-600 dark:text-stone-300 line-clamp-3 leading-relaxed">
+              ${art.desc[currentLang]}
+            </p>
+            <div class="flex items-center justify-between pt-3 border-t border-stone-200 dark:border-stone-800 text-xs">
+              <span class="text-stone-500 dark:text-stone-400 truncate max-w-[65%]">🏛️ ${art.museum[currentLang]}</span>
+              <span class="font-bold text-gold-700 dark:text-gold-400 group-hover:translate-x-1 transition-transform">${i18n[currentLang].btn_art_details} →</span>
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // Render Architectural Eras
+    function selectEra(idx) {
+      selectedEraIdx = idx;
+      renderEras();
+    }
+
+    function renderEras() {
+      const tabs = document.getElementById('era-tabs');
+      tabs.innerHTML = architecturalEras.map((era, idx) => `
+        <button onclick="selectEra(${idx})" class="p-4 rounded-2xl text-left border transition-all flex items-center justify-between ${
+          idx === selectedEraIdx
+            ? 'bg-gradient-to-r from-gold-500 to-amber-600 text-stone-950 border-gold-400 shadow-lg font-extrabold'
+            : 'bg-white dark:bg-gallery-900 text-stone-800 dark:text-stone-200 border-stone-200 dark:border-stone-800 hover:border-gold-500'
+        }">
+          <div class="flex items-center gap-3">
+            <span class="font-display text-sm font-black w-8 h-8 rounded-xl flex items-center justify-center ${idx === selectedEraIdx ? 'bg-stone-950 text-gold-400' : 'bg-stone-100 dark:bg-gallery-800 text-gold-700 dark:text-gold-400'}">${era.code}</span>
+            <div>
+              <div class="text-sm sm:text-base font-bold">${era.title[currentLang]}</div>
+              <div class="text-xs opacity-80">${era.period[currentLang]}</div>
+            </div>
+          </div>
+          <span class="text-2xl">${era.icon}</span>
+        </button>
+      `).join('');
+
+      const active = architecturalEras[selectedEraIdx];
+      document.getElementById('era-panel').innerHTML = `
+        <div>
+          <div class="flex items-center justify-between mb-4">
+            <span class="px-3 py-1 rounded-full text-xs font-mono font-bold bg-gold-500/15 text-gold-700 dark:text-gold-400">
+              ERA ${active.code} / IV
+            </span>
+            <span class="text-xs font-mono text-stone-500">${active.period[currentLang]}</span>
+          </div>
+          <div class="text-5xl mb-4">${active.icon}</div>
+          <h3 class="font-display text-2xl sm:text-3xl font-extrabold mb-3">${active.title[currentLang]}</h3>
+          <p class="text-stone-600 dark:text-stone-300 text-base leading-relaxed mb-6">${active.desc[currentLang]}</p>
+        </div>
+        <div class="p-4 rounded-2xl bg-gallery-alabaster dark:bg-gallery-950 border border-stone-200 dark:border-stone-800">
+          <span class="text-xs font-mono uppercase tracking-wider text-stone-500 block mb-1">🏛️ ${i18n[currentLang].nav_museums}:</span>
+          <span class="font-bold text-sm text-gold-700 dark:text-gold-300">${active.examples[currentLang]}</span>
+        </div>
+      `;
+    }
+
+    // Modals for Museum & Masterpiece
+    function openMuseumModal(id) {
+      const m = museumsData.find(item => item.id === id);
+      if (!m) return;
+
+      document.getElementById('modal-img').src = m.image;
+      document.getElementById('modal-badge').textContent = m.style[currentLang];
+      document.getElementById('modal-title').textContent = m.name[currentLang];
+      document.getElementById('modal-subtitle').textContent = '📍 ' + m.city[currentLang];
+      document.getElementById('modal-desc').textContent = m.desc[currentLang];
+      document.getElementById('modal-highlight-label').textContent = i18n[currentLang].modal_museum_highlight;
+      document.getElementById('modal-highlight').textContent = m.highlights[currentLang];
+
+      document.getElementById('modal-metrics').innerHTML = `
+        <div class="p-3 rounded-2xl bg-gallery-alabaster dark:bg-gallery-950 text-center">
+          <div class="text-[11px] text-stone-500">${i18n[currentLang].label_founded}</div>
+          <div class="font-bold font-mono text-xs sm:text-sm mt-0.5">${m.founded}</div>
+        </div>
+        <div class="p-3 rounded-2xl bg-gallery-alabaster dark:bg-gallery-950 text-center">
+          <div class="text-[11px] text-stone-500">${i18n[currentLang].label_visitors}</div>
+          <div class="font-bold font-mono text-xs sm:text-sm text-gold-700 dark:text-gold-400 mt-0.5">${m.visitors}</div>
+        </div>
+        <div class="p-3 rounded-2xl bg-gallery-alabaster dark:bg-gallery-950 text-center">
+          <div class="text-[11px] text-stone-500">${i18n[currentLang].label_collection}</div>
+          <div class="font-bold font-mono text-xs sm:text-sm mt-0.5">${m.collectionSize}</div>
+        </div>
+      `;
+
+      showModal();
+    }
+
+    function openArtworkModal(id) {
+      const art = masterpiecesData.find(item => item.id === id);
+      if (!art) return;
+
+      const modalImg = document.getElementById('modal-img');
+      modalImg.onerror = () => { modalImg.src = art.fallback; };
+      modalImg.src = art.image;
+
+      document.getElementById('modal-badge').textContent = art.year;
+      document.getElementById('modal-title').textContent = art.title[currentLang];
+      document.getElementById('modal-subtitle').textContent = '🎨 ' + art.artist[currentLang];
+      document.getElementById('modal-desc').textContent = art.desc[currentLang];
+      document.getElementById('modal-highlight-label').textContent = i18n[currentLang].modal_art_highlight;
+      document.getElementById('modal-highlight').textContent = art.fact[currentLang];
+
+      document.getElementById('modal-metrics').innerHTML = `
+        <div class="p-3 rounded-2xl bg-gallery-alabaster dark:bg-gallery-950 text-center">
+          <div class="text-[11px] text-stone-500">${i18n[currentLang].label_year}</div>
+          <div class="font-bold font-mono text-xs sm:text-sm mt-0.5">${art.year}</div>
+        </div>
+        <div class="p-3 rounded-2xl bg-gallery-alabaster dark:bg-gallery-950 text-center col-span-2">
+          <div class="text-[11px] text-stone-500">${i18n[currentLang].label_location}</div>
+          <div class="font-bold text-xs sm:text-sm text-gold-700 dark:text-gold-400 mt-0.5">${art.museum[currentLang]}</div>
+        </div>
+      `;
+
+      showModal();
+    }
+
+    function showModal() {
+      const modal = document.getElementById('detail-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeModal() {
+      const modal = document.getElementById('detail-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function closeModalOnBackdrop(e) {
+      if (e.target.id === 'detail-modal') {
+        closeModal();
+      }
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeModal();
+    });
+
+    // Quiz Logic
+    function renderQuiz() {
+      const container = document.getElementById('quiz-container');
+      if (quizStep >= quizQuestions.length) {
+        container.innerHTML = `
+          <div class="text-center py-6">
+            <div class="w-20 h-20 rounded-full bg-gold-500/20 text-gold-500 flex items-center justify-center text-4xl mx-auto mb-4">🏛️</div>
+            <h3 class="font-display text-2xl sm:text-3xl font-black mb-2">${i18n[currentLang].quiz_score} ${quizScore} / ${quizQuestions.length}</h3>
+            <p class="text-stone-600 dark:text-stone-400 mb-6">${
+              quizScore === quizQuestions.length
+                ? (currentLang === 'uz' ? "Ajoyib! Siz haqiqiy san'atshunos va muzey bilimdoni ekansiz!" : currentLang === 'ru' ? "Великолепно! Вы настоящий знаток мировых музеев и искусства!" : "Brilliant! You are a true art historian and museum connoisseur!")
+                : (currentLang === 'uz' ? "Yaxshi natija! Bilimingizni yanada oshirish uchun yana urinib ko'ring." : currentLang === 'ru' ? "Хороший результат! Попробуйте ещё раз для идеального балла." : "Great effort! Try again to achieve a perfect score.")
+            }</p>
+            <button onclick="restartQuiz()" class="px-6 py-3 rounded-2xl bg-gold-500 hover:bg-gold-400 text-stone-950 font-extrabold transition-all">
+              ${i18n[currentLang].quiz_restart}
+            </button>
+          </div>
+        `;
+        return;
+      }
+
+      const currentQ = quizQuestions[quizStep];
+      container.innerHTML = `
+        <div class="flex items-center justify-between text-xs font-mono text-stone-500 mb-4">
+          <span>${i18n[currentLang].quiz_q_prefix} ${quizStep + 1} / ${quizQuestions.length}</span>
+          <span>${i18n[currentLang].quiz_score} ${quizScore}</span>
+        </div>
+        <div class="w-full h-2 bg-stone-200 dark:bg-stone-800 rounded-full overflow-hidden mb-6">
+          <div class="h-full bg-gradient-to-r from-gold-500 to-amber-500 transition-all duration-300" style="width: ${((quizStep + 1) / quizQuestions.length) * 100}%"></div>
+        </div>
+        <h3 class="text-lg sm:text-2xl font-bold mb-6">${currentQ.q[currentLang]}</h3>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          ${currentQ.options[currentLang].map((opt, idx) => `
+            <button onclick="answerQuiz(${idx})" class="quiz-opt-btn p-4 rounded-2xl text-left font-semibold border border-stone-200 dark:border-stone-700 hover:border-gold-500 bg-gallery-alabaster dark:bg-gallery-950 transition-all">
+              <span class="inline-block w-6 h-6 rounded-lg bg-stone-200 dark:bg-gallery-800 text-center text-xs leading-6 mr-2 font-mono">${String.fromCharCode(65 + idx)}</span>
+              ${opt}
+            </button>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    function answerQuiz(selectedIdx) {
+      if (quizAnswered) return;
+      quizAnswered = true;
+      const correctIdx = quizQuestions[quizStep].answer;
+      const buttons = document.querySelectorAll('.quiz-opt-btn');
+
+      buttons.forEach((btn, idx) => {
+        btn.disabled = true;
+        if (idx === correctIdx) {
+          btn.classList.remove('border-stone-200', 'dark:border-stone-700', 'bg-gallery-alabaster', 'dark:bg-gallery-950');
+          btn.classList.add('bg-emerald-600', 'text-white', 'border-emerald-500');
+        } else if (idx === selectedIdx) {
+          btn.classList.remove('border-stone-200', 'dark:border-stone-700', 'bg-gallery-alabaster', 'dark:bg-gallery-950');
+          btn.classList.add('bg-red-600', 'text-white', 'border-red-500');
+        }
+      });
+
+      if (selectedIdx === correctIdx) quizScore++;
+
+      setTimeout(() => {
+        quizStep++;
+        quizAnswered = false;
+        renderQuiz();
+      }, 1100);
+    }
+
+    function restartQuiz() {
+      quizStep = 0;
+      quizScore = 0;
+      quizAnswered = false;
+      renderQuiz();
+    }
+
+    // Subtle Golden Gallery Light Motes Canvas
+    function initGalleryDust() {
+      const canvas = document.getElementById('dust-canvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      let motes = [];
+
+      function resize() {
+        canvas.width = canvas.offsetWidth;
+        canvas.height = canvas.offsetHeight;
+        motes = Array.from({ length: 55 }, () => ({
+          x: Math.random() * canvas.width,
+          y: Math.random() * canvas.height,
+          r: Math.random() * 2 + 0.6,
+          vx: (Math.random() - 0.5) * 0.25,
+          vy: -Math.random() * 0.3 - 0.08,
+          alpha: Math.random() * 0.6 + 0.15
+        }));
+      }
+
+      function animate() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        motes.forEach(m => {
+          m.x += m.vx;
+          m.y += m.vy;
+          if (m.y < 0) m.y = canvas.height;
+          if (m.x < 0) m.x = canvas.width;
+          if (m.x > canvas.width) m.x = 0;
+          ctx.beginPath();
+          ctx.arc(m.x, m.y, m.r, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(243, 217, 139, ${m.alpha})`;
+          ctx.fill();
+        });
+        requestAnimationFrame(animate);
+      }
+
+      window.addEventListener('resize', resize);
+      resize();
+      animate();
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      initTheme();
+      initGalleryDust();
+      const savedLang = localStorage.getItem('mw-lang') || 'uz';
+      setLanguage(savedLang);
+    });
+  </script>
+</body>
+</html>```
